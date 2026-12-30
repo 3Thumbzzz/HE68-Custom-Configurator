@@ -6,3 +6,6 @@ saved-profiles/
 *.exe
 *.bin
 *.hex
+build/
+dist/
+*.spec

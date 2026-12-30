@@ -19,3 +19,14 @@ a fresh copy; the generated docs/ directory is standalone for hosting.
 
 For a local preview, serve this repository with `python3 -m http.server 8769`
 and open `http://127.0.0.1:8769/docs/`. Direct file:// opening is unsupported.
+
+## Desktop app (exe)
+
+`dist/HE68-Configurator.exe` bundles `docs/` with a small launcher
+(`launcher/he68_launcher.py`). It serves the site on `http://127.0.0.1:47268/`
+and opens it in a dedicated Microsoft Edge (or Chrome) app window, because
+WebHID needs a Chromium browser. Saved profiles persist in
+`%LOCALAPPDATA%\HE68Configurator`. Closing the window stops the launcher.
+
+Build it with `py -3 tools/build_exe.py` (PyInstaller and Pillow are installed
+on demand).
