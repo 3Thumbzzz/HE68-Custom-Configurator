@@ -30,3 +30,36 @@ WebHID needs a Chromium browser. Saved profiles persist in
 
 Build it with `py -3 tools/build_exe.py` (PyInstaller and Pillow are installed
 on demand).
+
+### Updating
+
+The exe shows an **Update** button in the bottom-right corner. It checks the
+latest GitHub release. If a newer version exists, it downloads
+`HE68-Configurator.exe`, closes, swaps the file, and reopens. Version 1.0.0 has
+no updater, so get 1.1.0 from the Releases page once by hand.
+
+To publish a release:
+
+1. Bump `APP_VERSION` in `launcher/he68_launcher.py`.
+2. Run `py -3 tools/build_exe.py`.
+3. Create a GitHub release tagged `vX.Y.Z`. Attach `dist/HE68-Configurator.exe`
+   (keep that exact file name).
+
+Update steps are logged to `%LOCALAPPDATA%\HE68Configurator\launcher.log`.
+
+## Functional lighting
+
+Lighting → **Functional** keeps all keys dark. While Fn is held, the number row
+lights up (F1–F12 on the Fn layer). Caps lights while Caps Lock is on. The color
+picker sets the highlight color.
+
+The keyboard firmware has no Fn-aware effect, so the app drives this mode. It
+puts the board in custom per-key mode, watches Fn through the keyboard's
+key-travel stream, and rewrites the color map when Fn or Caps Lock changes.
+It works only while the app is open (minimized is fine). It pauses on the
+Performance, Key test and Settings pages. Picking any other effect turns it off
+and restores your own custom per-key colors.
+
+If Fn isn't detected, run
+`localStorage.setItem('he68-functional-lighting', JSON.stringify({...JSON.parse(localStorage.getItem('he68-functional-lighting')||'{}'), detect:'poll'}))`
+in DevTools to switch to polling, then reload.
